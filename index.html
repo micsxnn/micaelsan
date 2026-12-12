@@ -170,6 +170,92 @@ h2.big em::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height
 .obra p{margin:8px 0 0;font-size:1.12rem;max-width:50ch}
 .obra .btn{justify-self:start}
 @media(min-width:900px){.obra{grid-template-columns:1.4fr .6fr;align-items:center}.obra .btn{justify-self:end}}
+/* ——— cada modelo, um mundo: direção própria por card ——— */
+/* BRASA · fogo: escuro quente, brasa acesa, tipografia forte */
+.mini.m-brasa,.model.m-brasa{background:#17100c;color:#f7ead9;border-color:#2a1a10;border-radius:14px}
+.mini.m-brasa img,.model.m-brasa .shot img{filter:saturate(1.15) contrast(1.05)}
+.mini.m-brasa figcaption{font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:radial-gradient(120% 160% at 50% 130%,rgba(255,92,26,.55),transparent 60%)}
+.mini.m-brasa figcaption span{color:#ffb27a}
+.mini.m-brasa:hover{box-shadow:0 30px 50px -20px rgba(255,92,26,.55),0 18px 34px -18px rgba(23,16,12,.8)}
+.model.m-brasa .chrome{border-color:#3a2415;color:#c9a582;background:#1e140d}
+.model.m-brasa .chrome i{border-color:#5a3a20}.model.m-brasa .chrome i:first-child{background:#ff5c1a}
+.model.m-brasa .chrome span{background:#2a1a10;border-color:#4a2d17;color:#ffb27a}
+.model.m-brasa .shot::after{background:#ff5c1a;color:#fff7ec;border-color:#ff8a4d}
+.model.m-brasa .meta{background:radial-gradient(90% 180% at 12% 120%,rgba(255,92,26,.5),transparent 62%),linear-gradient(180deg,#1e140d,#17100c)}
+.model.m-brasa .cat{color:#ff9a55;letter-spacing:.22em}
+.model.m-brasa h3{text-transform:uppercase;font-weight:800;letter-spacing:-.01em;text-shadow:0 0 34px rgba(255,92,26,.45)}
+.model.m-brasa p{color:#e3cdb2}.model.m-brasa .go{color:#ffb27a}
+.model.m-brasa:hover{box-shadow:0 44px 70px -30px rgba(255,92,26,.5),0 30px 50px -30px rgba(23,16,12,.85)}
+/* VITTA · clínica: claro, arredondado, respiro e calma */
+.mini.m-vitta,.model.m-vitta{background:#eef7f2;color:#173f35;border-color:#bcdccf;border-radius:34px;box-shadow:0 18px 36px -26px rgba(23,95,76,.45)}
+.mini.m-vitta{padding:10px 10px 2px}
+.mini.m-vitta img{border-radius:24px}
+.mini.m-vitta figcaption{font-weight:650;letter-spacing:-.01em;padding:12px 10px 14px}
+.mini.m-vitta figcaption span{color:#4d8571;background:#d9efe3;border-radius:999px;padding:2px 11px}
+.mini.m-vitta:hover{box-shadow:0 34px 54px -28px rgba(23,95,76,.55)}
+.model.m-vitta{padding:14px 14px 0}
+.model.m-vitta .chrome{border:0;color:#5b8a78;padding:8px 12px 14px}
+.model.m-vitta .chrome i{border-color:#9fc9b6}.model.m-vitta .chrome i:first-child{background:#3fae8a}
+.model.m-vitta .chrome span{background:#fff;border-color:#cfe6da;color:#3d7260}
+.model.m-vitta .shot{border-radius:26px}
+.model.m-vitta .shot::after{background:#173f35;color:#eafff4;border-color:#173f35}
+.model.m-vitta .meta{text-align:center;justify-items:center;padding-inline:clamp(22px,4vw,44px)}
+.model.m-vitta .cat{color:#3fae8a;letter-spacing:.2em}
+.model.m-vitta h3{font-weight:680;letter-spacing:-.04em;color:#123a30}
+.model.m-vitta p{color:#41685a}
+.model.m-vitta .go{background:#d9efe3;color:#14503e;border-radius:999px;padding:10px 20px}
+.model.m-vitta:hover{box-shadow:0 44px 70px -34px rgba(23,95,76,.55)}
+/* TERRA · ateliê: cerâmica, orgânico, textura e mão */
+.mini.m-terra,.model.m-terra{background:#f3e3d3;color:#4a2c1a;border-color:#8a5a3b;border-radius:44px 14px 44px 14px;background-image:radial-gradient(rgba(138,90,59,.16) 1.2px,transparent 1.3px);background-size:14px 14px}
+.mini.m-terra img{border-radius:0 0 30px 0}
+.mini.m-terra figcaption{font-family:var(--script);font-size:1.7rem;font-weight:400;line-height:1;padding:10px 18px 14px;align-items:center}
+.mini.m-terra figcaption span{color:#9a6a45;font-style:italic}
+.mini.m-terra:hover{transform:rotate(-1.6deg) translateY(-10px) scale(1.03);box-shadow:0 30px 46px -24px rgba(122,72,40,.6)}
+.model.m-terra .chrome{border-color:#c9a37e;border-bottom-style:dashed;color:#9a6a45}
+.model.m-terra .chrome i{border-color:#8a5a3b}.model.m-terra .chrome i:first-child{background:#c96f3f}
+.model.m-terra .chrome span{background:#fbf0e2;border-color:#ddb98f;color:#8a5a3b}
+.model.m-terra .shot img{filter:sepia(.18) saturate(1.05)}
+.model.m-terra .shot::after{background:#c96f3f;color:#fff6ea;border-color:#8a4a26;border-radius:999px 999px 999px 4px}
+.model.m-terra .meta{border-top:2px dashed #c9a37e}
+.model.m-terra .cat{color:#b05c2e;letter-spacing:.18em}
+.model.m-terra h3{font-family:var(--script);font-weight:400;font-size:clamp(3rem,6vw,4.6rem);line-height:.85;transform:rotate(-1.5deg);transform-origin:0 80%}
+.model.m-terra p{color:#6b4630}.model.m-terra .go{color:#b05c2e;border-bottom:2px dashed #c96f3f;padding-bottom:2px}
+.model.m-terra:hover{transform:translateY(-10px) rotate(-.6deg);box-shadow:0 42px 62px -32px rgba(122,72,40,.65)}
+/* NORTE · arquitetura: grid técnico, linhas de desenho, precisão */
+.mini.m-norte,.model.m-norte{background:#f4f6f8;color:#1c2b3a;border-color:#33506e;border-radius:3px;box-shadow:7px 7px 0 rgba(51,80,110,.28)}
+.mini.m-norte img{filter:saturate(.82) contrast(1.04)}
+.mini.m-norte figcaption{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;background:linear-gradient(rgba(51,80,110,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(51,80,110,.14) 1px,transparent 1px);background-size:18px 18px;border-top:1px solid #33506e}
+.mini.m-norte figcaption span{color:#5b7a99;font-family:inherit;font-size:.78rem}
+.mini.m-norte:hover{transform:rotate(0) translate(-3px,-9px);box-shadow:12px 14px 0 rgba(51,80,110,.32)}
+.model.m-norte .chrome{border-color:#33506e;color:#5b7a99;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:linear-gradient(rgba(51,80,110,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(51,80,110,.1) 1px,transparent 1px);background-size:22px 22px}
+.model.m-norte .chrome i{border-color:#33506e;border-radius:0}.model.m-norte .chrome i:first-child{background:#2f6fb2}
+.model.m-norte .chrome span{background:#fff;border-color:#9db6cc;border-radius:2px;color:#33506e}
+.model.m-norte .shot::after{background:#1c2b3a;color:#dcebf7;border-color:#1c2b3a;border-radius:2px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;letter-spacing:.06em}
+.model.m-norte .meta{background:linear-gradient(rgba(51,80,110,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(51,80,110,.12) 1px,transparent 1px);background-size:26px 26px;border-top:1px solid #33506e}
+.model.m-norte .cat{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#2f6fb2}
+.model.m-norte .cat::before{content:"[ "}.model.m-norte .cat::after{content:" ]"}
+.model.m-norte h3{text-transform:uppercase;font-weight:800;letter-spacing:.02em}
+.model.m-norte p{color:#42586c}.model.m-norte .go{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9rem;text-transform:uppercase;letter-spacing:.1em;color:#2f6fb2}
+.model.m-norte:hover{transform:translate(-4px,-8px);box-shadow:14px 16px 0 rgba(51,80,110,.3)}
+/* TRAMA · moda: editorial, preto e branco, contraste fashion */
+.mini.m-trama,.model.m-trama{background:#0d0d0d;color:#f5f2ec;border-color:#0d0d0d;border-radius:0}
+.mini.m-trama img{filter:grayscale(1) contrast(1.12);transition:filter .6s,transform .7s var(--ease)}
+.mini.m-trama:hover img{filter:grayscale(0)}
+.mini.m-trama figcaption{text-transform:uppercase;font-stretch:125%;letter-spacing:.18em;font-weight:800;border-top:3px solid #e5322d}
+.mini.m-trama figcaption span{color:#b9b3a8;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem}
+.mini.m-trama:hover{box-shadow:0 34px 54px -26px rgba(13,13,13,.75)}
+.model.m-trama .chrome{border-color:#2c2c2c;color:#8f8a80;background:#0d0d0d;text-transform:uppercase;letter-spacing:.14em;font-size:.76rem}
+.model.m-trama .chrome i{border-color:#555}.model.m-trama .chrome i:first-child{background:#e5322d}
+.model.m-trama .chrome span{background:#1b1b1b;border-color:#3a3a3a;color:#cfc9bd;border-radius:0}
+.model.m-trama .shot img{filter:grayscale(1) contrast(1.12);transition:filter .7s,transform .9s var(--ease)}
+.model.m-trama:hover .shot img{filter:grayscale(0)}
+.model.m-trama .shot::after{background:#f5f2ec;color:#0d0d0d;border-color:#f5f2ec;border-radius:0;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+.model.m-trama .meta{border-top:4px solid #e5322d}
+.model.m-trama .cat{color:#e5322d;letter-spacing:.3em}
+.model.m-trama h3{text-transform:uppercase;font-stretch:125%;font-weight:800;letter-spacing:.06em}
+.model.m-trama p{color:#cfc9bd}
+.model.m-trama .go{text-transform:uppercase;letter-spacing:.16em;font-size:.88rem;border-bottom:2px solid #e5322d;padding-bottom:3px;justify-self:start}
+.model.m-trama:hover{box-shadow:0 46px 72px -34px rgba(13,13,13,.8)}
 .faq{border-top:1.5px solid var(--ink)}
 .qa{border-bottom:1.5px solid var(--ink)}
 .qa button{width:100%;display:flex;align-items:center;gap:20px;text-align:left;background:none;border:0;cursor:pointer;color:inherit;font-family:var(--display);font-size:clamp(1.35rem,3.2vw,2.1rem);font-weight:720;letter-spacing:-.02em;padding:clamp(22px,3vw,34px) 6px;min-height:56px}
@@ -313,7 +399,7 @@ var MODELS=[
 {slug:'terra',name:'Terra',kind:'ateliê',cat:'Ateliê',desc:'Cerâmica desenhada à mão, catálogo e encomendas pelo WhatsApp.'},
 {slug:'norte',name:'Norte',kind:'arquitetura',cat:'Arquitetura',desc:'Projetos e desenho técnico como identidade, do briefing à obra.'},
 {slug:'trama',name:'Trama',kind:'moda',cat:'Moda feminina',desc:'Loja de moda feminina com catálogo, filtros e pedido direto no WhatsApp.'}];
-function mini(m){return '<a class="mini" href="https://micaelsan.vercel.app/exemplos/'+m.slug+'/" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/micsxnn/micaelsan@main/assets/img/modelos/'+m.slug+'.webp" alt="Prévia do site '+m.name+'" width="1200" height="750" loading="lazy" decoding="async"><figcaption>'+m.name+' <span>'+m.kind+'</span></figcaption></a>'}
+function mini(m){return '<a class="mini m-'+m.slug+'" href="https://micaelsan.vercel.app/exemplos/'+m.slug+'/" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/micsxnn/micaelsan@main/assets/img/modelos/'+m.slug+'.webp" alt="Prévia do site '+m.name+'" width="1200" height="750" loading="lazy" decoding="async"><figcaption>'+m.name+' <span>'+m.kind+'</span></figcaption></a>'}
 document.getElementById('strip').innerHTML=MODELS.map(mini).join('');
 document.getElementById('mundos').innerHTML=MODELS.concat(MODELS).map(mini).join('');
 var BAND=['Sites institucionais','Landing pages','Catálogos no WhatsApp','Apps sob medida','Manutenção'];
@@ -332,7 +418,7 @@ var STEPS=[
 document.getElementById('steps').innerHTML=STEPS.map(function(s,i){return '<article class="step rv d'+(i+1)+'"><span class="ghost" aria-hidden="true">'+(i+1)+'</span><span class="chip">'+(i+1)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></article>'}).join('');
 var CHECKS=['Do primeiro esboço à publicação','Leve e rápida, mesmo no 4G','Pensada primeiro para o celular','Você fala direto com quem faz'];
 document.getElementById('checks').innerHTML=CHECKS.map(function(c){return '<li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span>'+c+'</li>'}).join('');
-document.getElementById('models').innerHTML=MODELS.map(function(m,i){return '<a class="model rv'+(i%2?' d1':'')+'" href="https://micaelsan.vercel.app/exemplos/'+m.slug+'/" target="_blank" rel="noopener"><span class="chrome"><i></i><i></i><i></i><span>micaelsan / '+m.slug+'</span></span><span class="shot"><img src="https://cdn.jsdelivr.net/gh/micsxnn/micaelsan@main/assets/img/modelos/'+m.slug+'.webp" alt="Prévia do site '+m.name+'" width="1200" height="750" loading="lazy"></span><span class="meta"><span class="cat">'+m.cat+'</span><h3>'+m.name+'</h3><p>'+m.desc+'</p><span class="go">Ver exemplo <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></span></a>'}).join('');
+document.getElementById('models').innerHTML=MODELS.map(function(m,i){return '<a class="model m-'+m.slug+' rv'+(i%2?' d1':'')+'" href="https://micaelsan.vercel.app/exemplos/'+m.slug+'/" target="_blank" rel="noopener"><span class="chrome"><i></i><i></i><i></i><span>micaelsan / '+m.slug+'</span></span><span class="shot"><img src="https://cdn.jsdelivr.net/gh/micsxnn/micaelsan@main/assets/img/modelos/'+m.slug+'.webp" alt="Prévia do site '+m.name+'" width="1200" height="750" loading="lazy"></span><span class="meta"><span class="cat">'+m.cat+'</span><h3>'+m.name+'</h3><p>'+m.desc+'</p><span class="go">Ver exemplo <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></span></a>'}).join('');
 var FAQ=[
 ['Quanto custa?','Depende do tamanho do projeto. Depois de entender o que você precisa, mando um valor fechado e explico cada parte. Sem surpresa no meio do caminho.'],
 ['Quanto tempo leva?','Também depende do escopo. Antes de começar, você recebe uma data de entrega, e ela é levada a sério.'],
