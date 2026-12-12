@@ -24,10 +24,10 @@
 <meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/micsxnn/micaelsan@main/assets/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Archivo:wdth,wght@75..125,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Archivo:wdth,wght@75..125,400..700&family=Ms+Madi&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Micael San","jobTitle":"Desenvolvedor de sites e apps","telephone":"+55 66 98122-0410","sameAs":["https://instagram.com/micsxnn"]}</script>
 <style>
-:root{--paper:#f2f0e7;--paper2:#fbfaf3;--ink:#131312;--lime:#d8ff3e;--muted:#5e5d53;--line:#c8c5b7;--pad:clamp(20px,4.5vw,64px);--display:"Bricolage Grotesque","Archivo",sans-serif;--body:"Archivo",system-ui,sans-serif;--ease:cubic-bezier(.19,1,.22,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+:root{--paper:#f2f0e7;--paper2:#fbfaf3;--ink:#131312;--lime:#d8ff3e;--muted:#5e5d53;--line:#c8c5b7;--pad:clamp(20px,4.5vw,64px);--display:"Bricolage Grotesque","Archivo",sans-serif;--body:"Archivo",system-ui,sans-serif;--script:"Amsterdam Two","Ms Madi",cursive;--ease:cubic-bezier(.19,1,.22,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--paper)}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 ::selection{background:var(--lime);color:var(--ink)}a{color:inherit}
@@ -62,8 +62,13 @@ nav a:hover::after{right:0}
 .hero{padding:clamp(44px,7vw,96px) 0 clamp(36px,5vw,64px);position:relative}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 420px at 88% 6%,rgba(216,255,62,.5),transparent 65%),radial-gradient(520px 380px at -6% 70%,rgba(216,255,62,.28),transparent 65%);pointer-events:none}
 .hero-grid{position:relative;display:grid;gap:clamp(28px,4vw,56px)}
-h1{font-family:var(--display);font-weight:780;letter-spacing:-.035em;line-height:.96;font-size:clamp(2.85rem,10.5vw,7.7rem);margin:0}
-h1 .line{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
+h1{font-family:var(--display);font-weight:780;letter-spacing:-.035em;line-height:.96;font-size:clamp(2.85rem,8.6vw,7.7rem);margin:0}
+h1 .line{display:block;overflow:hidden;padding:.24em .16em .48em .36em;margin:-.24em -.16em -.48em -.36em}
+h1 .ams{font-family:var(--script);font-weight:400;font-style:normal;letter-spacing:0}
+h1 .ams-1{display:inline-block;font-size:1.5em;line-height:.8;margin-left:.1em;transform:rotate(-1.5deg);transform-origin:0 75%}
+h1 .ams-2{display:inline-block;font-size:1.85em;line-height:.8;transform:rotate(-1.5deg);transform-origin:0 75%}
+h1 .mark.ams-2::after{height:.2em;bottom:.14em;left:-.02em;right:-.02em}
+@media(max-width:640px){h1{font-size:min(11vw,3.4rem)}h1 .ams-1{font-size:1.36em}}
 h1 .line>span{display:inline-block;white-space:nowrap;transform:translateY(115%);animation:rise 1.05s var(--ease) forwards}
 h1 .line:nth-child(2)>span{animation-delay:.12s}h1 .line:nth-child(3)>span{animation-delay:.24s}
 @keyframes rise{to{transform:none}}
@@ -216,8 +221,8 @@ footer{border-top:1.5px solid var(--ink);padding:26px 0 calc(26px + max(env(safe
 <div class="hero-grid">
 <h1 aria-label="Seu negócio merece parecer grande.">
 <span class="line"><span>Seu negócio</span></span>
-<span class="line"><span>merece parecer</span></span>
-<span class="line"><span class="mark">grande.</span></span>
+<span class="line"><span>merece <em class="ams ams-1">parecer</em></span></span>
+<span class="line"><span><span class="mark ams ams-2">grande.</span></span></span>
 </h1>
 <div class="hero-side">
 <p class="hero-sub">Sites e apps para negócios que querem ser levados a sério. Uma pessoa só, do primeiro traço à publicação, sem agência no meio.</p>
