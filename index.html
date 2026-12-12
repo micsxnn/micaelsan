@@ -13,7 +13,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://micaelsan.vercel.app/">
 <meta property="og:site_name" content="Micael San">
-<meta property="og:image" content="https://micaelsan.vercel.app/assets/og.jpg">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/micsxnn/micaelsan@main/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Micael San — sites e apps sob medida">
 <meta name="twitter:description" content="Seu negócio merece parecer grande. Sites e apps sob medida.">
-<meta name="twitter:image" content="https://micaelsan.vercel.app/assets/og.jpg">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/micsxnn/micaelsan@main/assets/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Archivo:wdth,wght@75..125,400..700&display=swap" rel="stylesheet">
@@ -308,7 +308,7 @@ var MODELS=[
 {slug:'terra',name:'Terra',kind:'ateliê',cat:'Ateliê',desc:'Cerâmica desenhada à mão, catálogo e encomendas pelo WhatsApp.'},
 {slug:'norte',name:'Norte',kind:'arquitetura',cat:'Arquitetura',desc:'Projetos e desenho técnico como identidade, do briefing à obra.'},
 {slug:'trama',name:'Trama',kind:'moda',cat:'Moda feminina',desc:'Loja de moda feminina com catálogo, filtros e pedido direto no WhatsApp.'}];
-function mini(m){return '<a class="mini" href="https://micaelsan.vercel.app/exemplos/'+m.slug+'/" target="_blank" rel="noopener"><img src="https://micaelsan.vercel.app/assets/img/modelos/'+m.slug+'.webp" alt="Prévia do site '+m.name+'" width="1200" height="750" loading="lazy" decoding="async"><figcaption>'+m.name+' <span>'+m.kind+'</span></figcaption></a>'}
+function mini(m){return '<a class="mini" href="https://micaelsan.vercel.app/exemplos/'+m.slug+'/" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/micsxnn/micaelsan@main/assets/img/modelos/'+m.slug+'.webp" alt="Prévia do site '+m.name+'" width="1200" height="750" loading="lazy" decoding="async"><figcaption>'+m.name+' <span>'+m.kind+'</span></figcaption></a>'}
 document.getElementById('strip').innerHTML=MODELS.map(mini).join('');
 document.getElementById('mundos').innerHTML=MODELS.concat(MODELS).map(mini).join('');
 var BAND=['Sites institucionais','Landing pages','Catálogos no WhatsApp','Apps sob medida','Manutenção'];
@@ -327,7 +327,7 @@ var STEPS=[
 document.getElementById('steps').innerHTML=STEPS.map(function(s,i){return '<article class="step rv d'+(i+1)+'"><span class="ghost" aria-hidden="true">'+(i+1)+'</span><span class="chip">'+(i+1)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></article>'}).join('');
 var CHECKS=['Do primeiro esboço à publicação','Leve e rápida, mesmo no 4G','Pensada primeiro para o celular','Você fala direto com quem faz'];
 document.getElementById('checks').innerHTML=CHECKS.map(function(c){return '<li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span>'+c+'</li>'}).join('');
-document.getElementById('models').innerHTML=MODELS.map(function(m,i){return '<a class="model rv'+(i%2?' d1':'')+'" href="https://micaelsan.vercel.app/exemplos/'+m.slug+'/" target="_blank" rel="noopener"><span class="chrome"><i></i><i></i><i></i><span>micaelsan / '+m.slug+'</span></span><span class="shot"><img src="https://micaelsan.vercel.app/assets/img/modelos/'+m.slug+'.webp" alt="Prévia do site '+m.name+'" width="1200" height="750" loading="lazy"></span><span class="meta"><span class="cat">'+m.cat+'</span><h3>'+m.name+'</h3><p>'+m.desc+'</p><span class="go">Ver exemplo <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></span></a>'}).join('');
+document.getElementById('models').innerHTML=MODELS.map(function(m,i){return '<a class="model rv'+(i%2?' d1':'')+'" href="https://micaelsan.vercel.app/exemplos/'+m.slug+'/" target="_blank" rel="noopener"><span class="chrome"><i></i><i></i><i></i><span>micaelsan / '+m.slug+'</span></span><span class="shot"><img src="https://cdn.jsdelivr.net/gh/micsxnn/micaelsan@main/assets/img/modelos/'+m.slug+'.webp" alt="Prévia do site '+m.name+'" width="1200" height="750" loading="lazy"></span><span class="meta"><span class="cat">'+m.cat+'</span><h3>'+m.name+'</h3><p>'+m.desc+'</p><span class="go">Ver exemplo <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></span></a>'}).join('');
 var FAQ=[
 ['Quanto custa?','Depende do tamanho do projeto. Depois de entender o que você precisa, mando um valor fechado e explico cada parte. Sem surpresa no meio do caminho.'],
 ['Quanto tempo leva?','Também depende do escopo. Antes de começar, você recebe uma data de entrega, e ela é levada a sério.'],
