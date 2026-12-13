@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Cerâmica utilitária feita à mão, uma peça por vez. Para a mesa, para a casa, para o dia a dia." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F3E9D6'/%3E%3Ctext x='32' y='48' text-anchor='middle' font-family='Georgia' font-size='42' fill='%239D4A2A'%3Et%3C/text%3E%3C/svg%3E" />
+<title>Terra — ateliê de cerâmica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" href="assets/img/hero.webp" as="image" type="image/webp" />
+<link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,300..700;1,300..600&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  
+  
+  :root{
+    --cream:#f3e9d6;
+    --cream-2:#eeddc0;
+    --paper:#f8f1e2;
+    --ink:#2b1a10;
+    --ink-soft:#5d4633;
+    --clay:#9d4a2a;
+    --clay-deep:#7e3719;
+    --clay-soft:#c97b52;
+    --sand:#d9bd93;
+    --line:rgba(43,26,16,.16);
+    --serif:"Petrona",Georgia,serif;
+    --sans:"Karla",system-ui,-apple-system,sans-serif;
+    --script:"Amsterdam Two","Ms Madi","Segoe Script","Brush Script MT",cursive;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:var(--sans);font-size:17px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--clay);color:var(--paper)}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+
+  /* film grain over everything, very light */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+    background:var(--ink);color:var(--paper);z-index:100;border-radius:0 0 14px 0}
+  .skip:focus{width:auto;height:auto;clip-path:none;padding:.7rem 1.1rem;left:0;top:0}
+
+  .wrap{width:min(1320px,100% - 3rem);margin-inline:auto}
+  @media(max-width:640px){.wrap{width:calc(100% - 2.5rem)}}
+
+  /* ---------- top ribbon ---------- */
+  .ribbon{background:var(--ink);color:var(--sand);text-align:center;
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;padding:.55rem 1rem}
+  .ribbon a{text-decoration:none;display:inline-flex;align-items:center;gap:.45rem;min-height:32px}
+  .ribbon strong{color:var(--paper);font-weight:700}
+  .ribbon a:hover strong{color:var(--clay-soft)}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,233,214,.82);
+    -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+    border-bottom:1px solid var(--line);
+  }
+  .header-in{display:flex;align-items:center;gap:1.5rem;padding:.85rem 0}
+  .brand{display:flex;align-items:baseline;gap:.7rem;text-decoration:none;margin-right:auto}
+  .brand .name{font-family:var(--serif);font-size:1.85rem;font-weight:600;letter-spacing:-.01em;line-height:1;position:relative;padding-right:.62rem}
+  .brand .name::after{content:"";position:absolute;right:-.55rem;bottom:.28rem;width:.42rem;height:.42rem;border-radius:50% 46% 55% 48%;background:var(--clay)}
+  .brand .sub{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-soft);padding-left:.55rem}
+  nav{display:flex;align-items:center;gap:2rem}
+  nav a{text-decoration:none;font-weight:500;font-size:.98rem;position:relative;padding:.5rem 0}
+  nav a:not(.btn)::after{content:"";position:absolute;left:0;bottom:.15rem;height:2px;width:100%;
+    background:var(--clay);border-radius:2px;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+  nav a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}
+  .btn{
+    display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:600;
+    background:var(--ink);color:var(--paper);padding:.85rem 1.6rem;min-height:48px;
+    border-radius:999px 999px 999px 14px;
+    transition:background .35s,transform .35s var(--ease),border-radius .45s var(--ease);
+  }
+  .btn:hover{background:var(--clay);transform:translateY(-2px);border-radius:14px 999px 999px 999px}
+  .btn .arr{transition:transform .35s var(--ease)}
+  .btn:hover .arr{transform:translateY(3px)}
+  @media(max-width:760px){
+    nav a:not(.btn){display:none}
+    .brand .sub{display:none}
+    .btn{padding:.7rem 1.25rem}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:clamp(3rem,7vw,6.5rem) 0 0;overflow:hidden}
+  .hero::before{ /* dotted clay texture, fading out */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(157,74,42,.20) 1.3px,transparent 1.4px);
+    background-size:22px 22px;
+    -webkit-mask-image:radial-gradient(60% 55% at 18% 30%,#000 0%,transparent 70%);
+            mask-image:radial-gradient(60% 55% at 18% 30%,#000 0%,transparent 70%);
+  }
+  .hero::after{ /* warm kiln glow */
+    content:"";position:absolute;width:60vw;height:60vw;right:-22vw;top:-26vw;pointer-events:none;
+    background:radial-gradient(circle,rgba(201,123,82,.34),transparent 65%);
+  }
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+  .kicker{display:inline-flex;align-items:center;gap:.6rem;font-size:.74rem;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--clay-deep);font-weight:700;margin:0 0 1.4rem}
+  .kicker::before{content:"";width:2.4rem;height:2px;background:var(--clay);border-radius:2px}
+  h1{
+    font-family:var(--serif);font-weight:480;letter-spacing:-.015em;
+    font-size:clamp(3.1rem,8.2vw,7.2rem);line-height:.98;margin:0 0 1.6rem;text-wrap:balance;
+  }
+  h1 .script{
+    font-family:var(--script);font-weight:400;color:var(--clay);
+    font-size:1.28em;line-height:.8;display:inline-block;transform:rotate(-2.5deg);
+    padding-right:.08em;
+  }
+  .hero p.lead{font-size:clamp(1.08rem,1.6vw,1.28rem);color:var(--ink-soft);max-width:34rem;margin:0 0 2.4rem}
+  .hero-cta{display:flex;align-items:center;gap:1.8rem;flex-wrap:wrap}
+  .quiet{font-weight:600;text-decoration:none;padding:.6rem 0;position:relative}
+  .quiet::after{content:"";position:absolute;left:0;bottom:.3rem;height:2px;width:100%;background:var(--clay);
+    transform:scaleX(.35);transform-origin:left;transition:transform .45s var(--ease)}
+  .quiet:hover::after{transform:scaleX(1)}
+
+  .hero-fig{position:relative;margin:0}
+  .hero-fig .frame{
+    overflow:hidden;border-radius:999px 999px 26px 26px; /* kiln arch */
+    aspect-ratio:4/5;box-shadow:0 40px 80px -32px rgba(43,26,16,.45);
+  }
+  .hero-fig img{width:100%;height:112%;object-fit:cover;will-change:transform}
+  .hero-fig figcaption{
+    position:absolute;left:-1.2rem;bottom:2.2rem;background:var(--paper);
+    border:1px solid var(--line);border-radius:16px 16px 16px 4px;
+    padding:.8rem 1.15rem;box-shadow:0 18px 40px -18px rgba(43,26,16,.4);
+    display:flex;flex-direction:column;gap:.1rem;transform:rotate(-1.5deg);
+  }
+  .hero-fig figcaption b{font-family:var(--script);font-weight:400;font-size:1.7rem;line-height:1;color:var(--clay-deep)}
+  .hero-fig figcaption span{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+  .stamp{
+    position:absolute;top:-1.6rem;left:-2.2rem;width:118px;height:118px;z-index:2;
+    animation:spin 26s linear infinite;
+  }
+  .stamp text{font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.2em;fill:var(--clay-deep);text-transform:uppercase}
+  .stamp .core{fill:var(--clay)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .hero-meta{
+    position:relative;z-index:1;margin-top:clamp(3rem,6vw,5rem);
+    border-top:1px solid var(--line);padding:1.3rem 0 1.6rem;
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+    font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;
+  }
+  .hero-meta span{display:inline-flex;align-items:center;gap:.6rem}
+  .hero-meta span::before{content:"";width:.45rem;height:.45rem;background:var(--clay);border-radius:50% 42% 58% 45%}
+
+  /* ---------- marquee ---------- */
+  .marquee-wrap{overflow:hidden;padding:1.4rem 0;margin:.8rem 0 -2.4rem}
+  .marquee{background:var(--clay);color:var(--paper);overflow:hidden;padding:.95rem 0;
+    transform:rotate(-1.1deg);width:calc(100% + 4rem);margin-left:-2rem}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:slide 30s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee span{font-family:var(--serif);font-style:italic;font-size:1.35rem;white-space:nowrap;padding-right:1.2rem}
+  .marquee i{font-style:normal;color:var(--sand);padding-right:1.2rem}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(4.5rem,9vw,8rem) 0}
+  .sec-head{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:end;margin-bottom:clamp(2.5rem,5vw,4.5rem)}
+  h2{font-family:var(--serif);font-weight:480;font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:1.02;margin:0;letter-spacing:-.01em}
+  h2 .script{font-family:var(--script);font-weight:400;color:var(--clay);font-size:1.3em;line-height:.75;display:inline-block;transform:rotate(-2deg)}
+  .sec-head p{color:var(--ink-soft);font-size:1.08rem;margin:0;max-width:30rem;justify-self:end}
+
+  /* ---------- collection ---------- */
+  .colecao{background:linear-gradient(180deg,var(--cream) 0%,var(--cream-2) 18%,var(--cream-2) 82%,var(--cream) 100%)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.2rem,2.6vw,2.2rem)}
+  .piece{margin:0}
+  .piece:nth-child(2){transform:translateY(3.2rem)}
+  .piece:nth-child(4){transform:translateY(3.2rem)}
+  .piece .ph{overflow:hidden;position:relative;aspect-ratio:3/4;background:var(--sand);
+    box-shadow:0 26px 50px -26px rgba(43,26,16,.45);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+  .piece:nth-child(1) .ph{border-radius:180px 180px 22px 22px}
+  .piece:nth-child(2) .ph{border-radius:22px 120px 22px 60px}
+  .piece:nth-child(3) .ph{border-radius:60px 22px 120px 22px}
+  .piece:nth-child(4) .ph{border-radius:22px 22px 180px 180px}
+  .piece img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+  .piece:hover .ph{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 40px 64px -28px rgba(43,26,16,.55)}
+  .piece:hover img{transform:scale(1.07)}
+  .piece .num{
+    position:absolute;top:1rem;left:1rem;z-index:2;background:rgba(248,241,226,.9);
+    font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--clay-deep);
+    padding:.15rem .7rem;border-radius:999px;
+  }
+  .piece .info{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:1.15rem .2rem 0}
+  .piece h3{font-family:var(--serif);font-weight:560;font-size:1.65rem;margin:0;line-height:1.1}
+  .piece .spec{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin:.35rem 0 0}
+  .piece .price{font-family:var(--script);font-size:2rem;line-height:1;color:var(--clay);white-space:nowrap;transform:rotate(-3deg)}
+  .colecao .note{margin:clamp(4.5rem,7vw,6rem) 0 0;color:var(--ink-soft);display:flex;align-items:center;gap:.8rem}
+  .colecao .note::before{content:"";width:2.4rem;height:2px;background:var(--clay);border-radius:2px;flex:none}
+
+  /* ---------- atelier ---------- */
+  .atelier-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(2.5rem,6vw,6rem);align-items:center}
+  .atelier-fig{position:relative;margin:0}
+  .atelier-fig .frame{overflow:hidden;border-radius:26px 160px 26px 90px;aspect-ratio:4/4.6;
+    box-shadow:0 40px 80px -34px rgba(43,26,16,.5)}
+  .atelier-fig img{width:100%;height:100%;object-fit:cover}
+  .atelier-fig figcaption{
+    position:absolute;right:-1rem;top:2rem;background:var(--clay);color:var(--paper);
+    font-family:var(--script);font-size:1.9rem;line-height:1;padding:.55rem 1.3rem .75rem;
+    border-radius:999px 999px 999px 10px;transform:rotate(3deg);
+    box-shadow:0 18px 36px -16px rgba(126,55,25,.65);
+  }
+  blockquote{
+    font-family:var(--serif);font-style:italic;font-weight:420;
+    font-size:clamp(2.1rem,4.4vw,3.7rem);line-height:1.12;margin:0 0 2rem;color:var(--ink);text-wrap:balance;
+  }
+  blockquote .script{font-family:var(--script);font-style:normal;color:var(--clay);font-size:1.32em;line-height:.7}
+  .atelier-txt p{color:var(--ink-soft);font-size:1.1rem;max-width:36rem;margin:0 0 1.3rem}
+  .atelier-txt p strong{color:var(--ink);font-weight:600}
+
+  /* ---------- process ---------- */
+  .processo{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+  .processo::before{ /* torno rings */
+    content:"";position:absolute;width:900px;height:900px;right:-380px;top:-420px;border-radius:50%;pointer-events:none;
+    background:repeating-radial-gradient(circle,transparent 0 46px,rgba(201,123,82,.14) 46px 47px);
+  }
+  .processo .sec-head p{color:var(--sand)}
+  .processo h2 .script{color:var(--clay-soft)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.6rem,4vw,3.5rem);position:relative}
+  .step{border-top:1px solid rgba(243,233,214,.28);padding-top:1.6rem;position:relative;transition:transform .5s var(--ease)}
+  .step:hover{transform:translateY(-6px)}
+  .step .n{
+    font-family:var(--serif);font-style:italic;font-weight:340;
+    font-size:clamp(4.5rem,7vw,6.5rem);line-height:1;color:transparent;
+    -webkit-text-stroke:1.5px var(--clay-soft);display:block;margin-bottom:1.2rem;
+    transition:color .5s;
+  }
+  .step:hover .n{color:var(--clay-soft)}
+  .step h3{font-family:var(--serif);font-weight:560;font-size:1.7rem;margin:0 0 .6rem}
+  .step p{color:#cdb894;margin:0;max-width:22rem}
+
+  /* ---------- order ---------- */
+  .encomendas{background:var(--clay);color:var(--paper);position:relative;overflow:hidden}
+  .encomendas::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(248,241,226,.16) 1.3px,transparent 1.4px);
+    background-size:22px 22px;
+    -webkit-mask-image:radial-gradient(55% 70% at 85% 20%,#000,transparent 70%);
+            mask-image:radial-gradient(55% 70% at 85% 20%,#000,transparent 70%);
+  }
+  .encomendas::after{ /* kiln glow */
+    content:"";position:absolute;width:55vw;height:55vw;left:-20vw;bottom:-32vw;pointer-events:none;
+    background:radial-gradient(circle,rgba(43,26,16,.35),transparent 65%);
+  }
+  .order-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(2.5rem,6vw,6rem);align-items:center}
+  .encomendas h2{font-size:clamp(3.2rem,7.5vw,6.4rem)}
+  .encomendas h2 .script{color:var(--cream)}
+  .encomendas .lead{color:#f6e3cd;font-size:1.15rem;max-width:32rem;margin:1.6rem 0 0}
+  .order-side{display:flex;flex-direction:column;align-items:flex-start;gap:1.6rem}
+  .btn-cream{background:var(--paper);color:var(--ink);font-size:1.05rem;padding:1.1rem 2rem}
+  .btn-cream:hover{background:var(--ink);color:var(--paper)}
+  .btn-cream:hover .arr{transform:translate(3px,-3px)}
+  .hours{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:#f0d7ba;font-weight:600;margin:0;
+    display:inline-flex;align-items:center;gap:.6rem}
+  .hours::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--cream);flex:none}
+
+  footer{padding:2rem 0 calc(2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .footer-in{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+  footer .name{font-family:var(--serif);font-size:1.5rem;font-weight:600}
+  footer p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+  /* ---------- reveal on scroll ---------- */
+  .js .reveal{opacity:0;transform:translateY(34px);filter:blur(6px);
+    transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none;filter:none}
+  .js .reveal[data-delay="1"]{transition-delay:.12s}
+  .js .reveal[data-delay="2"]{transition-delay:.24s}
+  .js .reveal[data-delay="3"]{transition-delay:.36s}
+  /* pieces keep their offset while revealing */
+  .js .piece.reveal{transform:translateY(34px)}
+  .js .piece:nth-child(2).reveal,.js .piece:nth-child(4).reveal{transform:translateY(calc(3.2rem + 34px))}
+  .js .piece.reveal.in{transform:translateY(0)}
+  .js .piece:nth-child(2).reveal.in,.js .piece:nth-child(4).reveal.in{transform:translateY(3.2rem)}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-fig{max-width:520px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .atelier-grid,.order-grid,.sec-head{grid-template-columns:1fr}
+    .sec-head p{justify-self:start}
+    .steps{grid-template-columns:1fr;gap:2.4rem}
+    .atelier-fig{max-width:520px}
+  }
+  @media(max-width:560px){
+    .grid{grid-template-columns:1fr;gap:2.6rem}
+    .piece:nth-child(2),.piece:nth-child(4){transform:none}
+    .js .piece:nth-child(2).reveal,.js .piece:nth-child(4).reveal{transform:translateY(34px)}
+    .js .piece:nth-child(2).reveal.in,.js .piece:nth-child(4).reveal.in{transform:none}
+    .piece .ph{aspect-ratio:4/4.4}
+    .stamp{width:92px;height:92px;left:auto;right:-.4rem;top:-1.2rem}
+    .hero-fig figcaption{left:.8rem}
+    .atelier-fig figcaption{right:.6rem}
+    .hero-meta{flex-direction:column;gap:.55rem}
+    .colecao .note{margin-top:3rem}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .js .reveal{opacity:1;transform:none;filter:none}
+    .js .piece:nth-child(2).reveal,.js .piece:nth-child(4).reveal{transform:translateY(3.2rem)}
+    @media(max-width:560px){
+      .js .piece:nth-child(2).reveal,.js .piece:nth-child(4).reveal{transform:none}
+    }
+    .marquee{transform:none}
+  }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Ms+Madi&display=swap" rel="stylesheet"></head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="ribbon">
+  <a href="../../">Site de exemplo por <strong>Micael San</strong> <span aria-hidden="true">↗</span></a>
+</div>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#inicio" aria-label="Terra — ateliê de cerâmica">
+      <span class="name">terra</span>
+      <span class="sub">ateliê de cerâmica</span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#colecao">Coleção</a>
+      <a href="#atelie">O ateliê</a>
+      <a href="#encomendas">Encomendas</a>
+      <a class="btn" href="#encomendas">Encomendar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- HERO -->
+  <div class="hero" id="inicio">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker reveal">ateliê de cerâmica</p>
+          <h1 class="reveal" data-delay="1">Feito devagar,<br />para durar<br /><span class="script">a vida toda.</span></h1>
+          <p class="lead reveal" data-delay="2">Cerâmica utilitária feita à mão, uma peça por vez. Para a mesa, para a casa, para o dia a dia.</p>
+          <div class="hero-cta reveal" data-delay="3">
+            <a class="btn" href="#colecao">Ver a coleção <span class="arr" aria-hidden="true">↓</span></a>
+            <a class="quiet" href="#encomendas">Falar com o ateliê</a>
+          </div>
+        </div>
+        <figure class="hero-fig reveal" data-delay="2">
+          <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="circ" d="M60,60 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0" /></defs>
+            <text><textPath href="#circ">feito à mão · queima lenta · torno · </textPath></text>
+            <circle class="core" cx="60" cy="60" r="7" />
+          </svg>
+          <div class="frame">
+            <img id="heroImg" src="assets/img/hero.webp" alt="Prateleiras com peças de cerâmica do ateliê Terra" fetchpriority="high" />
+          </div>
+          <figcaption>
+            <b>Prateleira do ateliê</b>
+            <span>Peças únicas · queima de alta</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="hero-meta reveal">
+        <span>Feito em Rondonópolis</span>
+        <span>Torno e queima lenta</span>
+        <span>Peças únicas</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>peças únicas</span><i>✳</i><span>torno e queima lenta</span><i>✳</i><span>feito em Rondonópolis</span><i>✳</i><span>uma peça por vez</span><i>✳</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLEÇÃO -->
+  <section class="colecao" id="colecao">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="reveal">A <span class="script">coleção</span></h2>
+        <p class="reveal" data-delay="1">Pequenas séries, sempre diferentes. O que sai do forno nunca é igual ao anterior, e é isso que faz cada peça ser sua.</p>
+      </div>
+
+      <div class="grid">
+        <figure class="piece reveal">
+          <div class="ph">
+            <span class="num">nº 01</span>
+            <img src="assets/img/tigela.webp" alt="Três tigelas de cerâmica empilhadas, em tons terrosos" loading="lazy" />
+          </div>
+          <figcaption class="info">
+            <div>
+              <h3>Tigela</h3>
+              <p class="spec">Grês · Ø 24 cm</p>
+            </div>
+            <span class="price">R$ 120</span>
+          </figcaption>
+        </figure>
+
+        <figure class="piece reveal" data-delay="1">
+          <div class="ph">
+            <span class="num">nº 02</span>
+            <img src="assets/img/jarra.webp" alt="Jarra de cerâmica servindo água sobre uma mesa" loading="lazy" />
+          </div>
+          <figcaption class="info">
+            <div>
+              <h3>Jarra</h3>
+              <p class="spec">Grês · 32 cm</p>
+            </div>
+            <span class="price">R$ 220</span>
+          </figcaption>
+        </figure>
+
+        <figure class="piece reveal" data-delay="2">
+          <div class="ph">
+            <span class="num">nº 03</span>
+            <img src="assets/img/vaso.webp" alt="Vasos de cerâmica em tons neutros sobre uma prateleira" loading="lazy" />
+          </div>
+          <figcaption class="info">
+            <div>
+              <h3>Vaso</h3>
+              <p class="spec">Grês · 28 cm</p>
+            </div>
+            <span class="price">R$ 180</span>
+          </figcaption>
+        </figure>
+
+        <figure class="piece reveal" data-delay="3">
+          <div class="ph">
+            <span class="num">nº 04</span>
+            <img src="assets/img/bule.webp" alt="Bule de cerâmica apoiado sobre um bowl branco" loading="lazy" />
+          </div>
+          <figcaption class="info">
+            <div>
+              <h3>Bule</h3>
+              <p class="spec">Grês · 1,2 L</p>
+            </div>
+            <span class="price">R$ 260</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <p class="note reveal">Peças feitas sob encomenda. Cores e esmaltes variam de lote para lote.</p>
+    </div>
+  </section>
+
+  <!-- ATELIÊ -->
+  <section id="atelie">
+    <div class="wrap atelier-grid">
+      <figure class="atelier-fig reveal">
+        <div class="frame">
+          <img src="assets/img/atelier.webp" alt="Mãos moldando um bloco de argila no ateliê" loading="lazy" />
+        </div>
+        <figcaption>Argila, mãos e tempo</figcaption>
+      </figure>
+      <div class="atelier-txt">
+        <blockquote class="reveal">“Cada peça é uma conversa entre a <span class="script">mão e o fogo.</span>”</blockquote>
+        <p class="reveal" data-delay="1">O ateliê é pequeno de propósito. <strong>Um torno, um forno e tempo.</strong> O barro chega em torrões, vira forma no torno, seca devagar e passa a noite no forno.</p>
+        <p class="reveal" data-delay="2">O esmalte é aplicado à mão. Às vezes escorre, às vezes muda de tom na queima. A gente aprendeu a gostar dessas marcas, elas mostram que a peça foi feita por alguém.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section class="processo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="reveal">Do barro<br />ao <span class="script">forno</span></h2>
+        <p class="reveal" data-delay="1">Nada de linha de produção. Cada etapa acontece no seu tempo, e o resultado carrega esse tempo.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="n" aria-hidden="true">1</span>
+          <h3>O barro</h3>
+          <p>Escolhido e sovado à mão até ficar macio e uniforme.</p>
+        </div>
+        <div class="step reveal" data-delay="1">
+          <span class="n" aria-hidden="true">2</span>
+          <h3>O torno</h3>
+          <p>A peça nasce girando. Depois seca devagar, longe da pressa.</p>
+        </div>
+        <div class="step reveal" data-delay="2">
+          <span class="n" aria-hidden="true">3</span>
+          <h3>O forno</h3>
+          <p>Uma noite inteira a 1.240&nbsp;°C. O esmalte vira vidro.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENCOMENDAS -->
+  <section class="encomendas" id="encomendas">
+    <div class="wrap order-grid">
+      <div>
+        <h2 class="reveal">Encomende<br /><span class="script">a sua.</span></h2>
+        <p class="lead reveal" data-delay="1">Peças únicas, feitas sob encomenda. Me conta o que você precisa, cor, tamanho, prazo, e a gente combina.</p>
+      </div>
+      <div class="order-side reveal" data-delay="2">
+        <a class="btn btn-cream" href="https://wa.me/5566981220410?text=Ol%C3%A1%21%20Vim%20pelo%20site%20de%20exemplo%20da%20Terra%20e%20quero%20conversar%20sobre%20um%20site." target="_blank" rel="noopener">Encomendar pelo WhatsApp <span class="arr" aria-hidden="true">↗</span></a>
+        <p class="hours">Atendimento de terça a sábado · 9h às 18h</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span class="name">terra</span>
+    <p>Site demonstrativo — nenhuma informação é real.</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* duplicate marquee content for a seamless loop */
+  var track = document.getElementById('marqueeTrack');
+  if (track) track.innerHTML += track.innerHTML;
+
+  /* reveal on scroll */
+  var items = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* gentle hero parallax, light enough for 4G phones */
+  var heroImg = document.getElementById('heroImg');
+  if (heroImg && !reduced) {
+    var ticking = false;
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var y = window.scrollY || 0;
+        if (y < window.innerHeight * 1.2) {
+          heroImg.style.transform = 'translateY(' + (y * -0.06) + 'px)';
+        }
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+</script>
+</body>
+</html>
