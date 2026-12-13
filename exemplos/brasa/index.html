@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brasa — cozinha de fogo</title>
+<meta name="description" content="Brasa: carnes, legumes e pão na brasa. Uma cozinha lenta, de fogo alto e conversa comprida. Site de exemplo por Micael San.">
+<meta name="theme-color" content="#17120E">
+<meta property="og:title" content="Brasa — cozinha de fogo">
+<meta property="og:description" content="Carnes, legumes e pão na brasa. Uma cozinha lenta, de fogo alto e conversa comprida.">
+<meta property="og:image" content="https://micaelsan.vercel.app/exemplos/brasa/assets/img/hero.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317120E'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Arial' font-size='40' font-weight='bold' fill='%23EF5B2B'%3Eb%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="assets/img/hero.webp" as="image" type="image/webp">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#17120e; --bg2:#100b08; --bone:#f4ead8; --ember:#ef5b2b; --ember2:#ff8a3d;
+  --ink:#1a0f09; --line:rgba(244,234,216,.16); --muted:#b9ab97;
+  --pad:clamp(20px,4.5vw,64px);
+  --ease:cubic-bezier(.19,1,.22,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--bone);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--ember);color:var(--ink)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
+img,svg{display:block}
+figure{margin:0}
+.wrap{width:min(100% - 2*var(--pad),1380px);margin-inline:auto}
+.skip{position:absolute;left:var(--pad);top:-100px;z-index:90;background:var(--ember);color:var(--ink);padding:12px 18px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+.ico{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* film grain */
+.grain{position:fixed;top:0;left:0;width:100%;height:100%;z-index:70;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* scroll progress */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--ember),var(--ember2));z-index:80}
+
+/* demo bar */
+.demo-bar{background:#0d0906;color:var(--muted);border-bottom:1px solid var(--line);text-align:center;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;position:relative;z-index:50}
+.demo-bar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;text-decoration:none;transition:color .25s}
+.demo-bar strong{color:var(--bone);font-weight:600}
+.demo-bar a:hover{color:var(--ember)}
+.demo-bar svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* floating header */
+.top{position:sticky;top:14px;z-index:60;margin-top:14px;padding-inline:var(--pad)}
+.top-in{width:min(100%,1380px);margin-inline:auto;display:flex;align-items:center;gap:clamp(14px,3vw,40px);min-height:64px;padding:8px 10px 8px 24px;border:1px solid var(--line);border-radius:999px;background:rgba(23,18,14,.72);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 18px 50px rgba(0,0,0,.45);transition:background .3s,box-shadow .3s}
+.top.scrolled .top-in{background:rgba(16,11,8,.9);box-shadow:0 22px 60px rgba(0,0,0,.6)}
+.brand{font-family:"Anton",sans-serif;font-size:1.75rem;letter-spacing:.01em;text-transform:lowercase;text-decoration:none;line-height:1;min-height:44px;display:inline-flex;align-items:center}
+.brand span{color:var(--ember)}
+nav{display:flex;gap:clamp(14px,2.4vw,34px);margin-left:auto;font-size:.92rem;font-weight:500}
+nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;padding:6px 2px;color:var(--muted);transition:color .25s}
+nav a::after{content:"";position:absolute;left:0;bottom:8px;height:2px;width:100%;background:var(--ember);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+nav a:hover{color:var(--bone)}
+nav a:hover::after{transform:scaleX(1);transform-origin:left}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:48px;padding:.95em 1.5em;border-radius:999px;background:var(--ember);color:var(--ink);border:1px solid var(--ember);font:600 .92rem "Archivo",sans-serif;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .35s var(--ease),background .25s,box-shadow .35s}
+.btn:hover{background:var(--ember2);transform:translateY(-2px);box-shadow:0 14px 34px rgba(239,91,43,.35)}
+.btn:active{transform:translateY(0)}
+.btn .ico{transition:transform .35s var(--ease)}
+.btn:hover .ico{transform:translate(2px,-2px)}
+.quiet{display:inline-flex;align-items:center;gap:.55em;min-height:48px;padding:.6em .4em;font-weight:600;font-size:.95rem;text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .25s,color .25s}
+.quiet:hover{color:var(--ember2);border-color:var(--ember)}
+.quiet .ico{animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:calc(100svh - 120px);display:flex;flex-direction:column;justify-content:flex-end;margin-top:-92px;padding-top:150px;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-2}
+.hero-media img{width:100%;height:112%;object-fit:cover;object-position:center 62%;will-change:transform;animation:kenburns 24s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+.hero-shade{position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(60% 50% at 78% 68%,rgba(239,91,43,.34),transparent 65%),
+  linear-gradient(180deg,rgba(16,11,8,.72) 0%,rgba(16,11,8,.12) 34%,rgba(16,11,8,.28) 58%,rgba(23,18,14,.96) 100%),
+  linear-gradient(90deg,rgba(16,11,8,.78),transparent 62%)}
+.sparks{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sparks i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--ember2);opacity:0;box-shadow:0 0 10px 2px rgba(255,138,61,.8);animation:rise linear infinite}
+@keyframes rise{0%{transform:translate(0,0) scale(1);opacity:0}12%{opacity:.95}70%{opacity:.5}100%{transform:translate(46px,-72vh) scale(.25);opacity:0}}
+.hero-in{position:relative;z-index:1;padding-bottom:clamp(28px,5vh,56px)}
+.hero h1{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(4.2rem,15.5vw,13.5rem);line-height:.88;letter-spacing:.005em;margin:0;text-shadow:0 10px 60px rgba(0,0,0,.55)}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line>span{display:block;transform:translateY(110%);animation:lineup 1.1s var(--ease) forwards}
+.hero h1 .line:nth-child(2)>span{animation-delay:.14s}
+.hero h1 .line:nth-child(3)>span{animation-delay:.28s}
+@keyframes lineup{to{transform:translateY(0)}}
+.hero h1 .hot{color:transparent;background:linear-gradient(92deg,var(--ember) 10%,var(--ember2) 55%,#ffc46b);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 26px rgba(239,91,43,.45))}
+.hero-sub{display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(20px,4vw,64px);margin-top:clamp(22px,4vh,40px)}
+.hero-sub p{max-width:44ch;font-size:clamp(1.05rem,1.6vw,1.25rem);color:#e9dcc4;margin:0}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.hero-cap{margin-left:auto;text-align:right;font-size:.85rem;color:var(--muted);line-height:1.5}
+.hero-cap span{display:block;font-family:"Anton",sans-serif;font-size:1rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ember2)}
+.hero-foot{position:relative;z-index:1;border-top:1px solid var(--line);background:rgba(16,11,8,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero-foot-in{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;padding-block:16px;font-size:.88rem;font-weight:500;letter-spacing:.02em;color:#e9dcc4}
+.hero-foot-in span{display:inline-flex;align-items:center;gap:10px}
+.hero-foot-in span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 12px rgba(239,91,43,.9)}
+
+/* ticker */
+.ticker-wrap{overflow:clip;padding-block:clamp(36px,6vh,64px) 10px}
+.ticker{overflow:hidden;background:linear-gradient(90deg,var(--ember),var(--ember2));color:var(--ink);transform:rotate(-1.6deg);width:104%;margin-left:-2%;box-shadow:0 24px 60px rgba(239,91,43,.25)}
+.ticker-track{display:flex;align-items:center;gap:34px;width:max-content;padding:14px 0;animation:tick 26s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker span{font-family:"Anton",sans-serif;font-size:clamp(1.15rem,2.4vw,1.7rem);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.ticker i{width:9px;height:9px;border-radius:50%;background:var(--ink);flex:none}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* reveal: visible by default; scroll-driven entrance where supported */
+@supports (animation-timeline:view()){
+  .reveal{animation:reveal-in .9s var(--ease) both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  .reveal.d1{animation-range:entry 4% entry 60%}
+  .reveal.d2{animation-range:entry 8% entry 65%}
+}
+@keyframes reveal-in{from{opacity:0;transform:translateY(44px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+/* ---------- sections ---------- */
+.sec{padding-block:clamp(80px,13vh,150px);position:relative}
+.sec-tag{display:flex;align-items:center;gap:16px;font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ember2);margin:0 0 26px}
+.sec-tag::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
+h2{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;line-height:.98;margin:0}
+h2 em{font-family:"Archivo",sans-serif;font-style:italic;text-transform:none;font-weight:400;color:var(--ember2);letter-spacing:-.01em}
+
+/* about */
+.about{overflow:hidden}
+.about-ghost{position:absolute;top:8px;right:0;max-width:100%;font-family:"Anton",sans-serif;font-size:clamp(7rem,22vw,20rem);line-height:1;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(244,234,216,.09);pointer-events:none;user-select:none}
+.about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,96px);align-items:center;position:relative}
+.about-media{position:relative}
+.about-media .frame{border-radius:22px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.about-media img{width:100%;height:clamp(440px,68vh,680px);object-fit:cover;transition:transform 1.2s var(--ease)}
+.about-media:hover img{transform:scale(1.05)}
+.about-media figcaption{position:absolute;left:18px;bottom:18px;padding:9px 16px;border-radius:999px;background:rgba(16,11,8,.68);backdrop-filter:blur(10px);border:1px solid var(--line);font-size:.82rem;font-weight:500}
+.about-media::after{content:"";position:absolute;inset:auto -14px -14px auto;width:55%;height:55%;border-right:2px solid var(--ember);border-bottom:2px solid var(--ember);border-radius:0 0 26px 0;z-index:-1;opacity:.7}
+.about-copy h2{font-size:clamp(2.7rem,5.6vw,4.9rem);margin-bottom:28px}
+.about-copy p{color:#dccdb2;max-width:56ch;margin:0 0 18px;font-size:1.06rem}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:44px 0 0;padding:0;border-top:1px solid var(--line)}
+.facts li{padding:24px 18px 4px 0}
+.facts li+li{border-left:1px solid var(--line);padding-left:22px}
+.facts strong{display:block;font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(2.6rem,5vw,4.2rem);line-height:1;color:var(--bone)}
+.facts li:first-child strong{color:var(--ember)}
+.facts span{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* menu */
+.menu{background:radial-gradient(70% 55% at 12% 0%,rgba(239,91,43,.13),transparent 60%),var(--bg2);border-block:1px solid var(--line)}
+.menu-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px 64px;align-items:end;margin-bottom:clamp(44px,7vh,76px)}
+.menu-head h2{font-size:clamp(3.4rem,9vw,7.5rem)}
+.menu-head h2 .dot{color:var(--ember)}
+.menu-head p{color:var(--muted);margin:0;max-width:38ch;font-size:1.05rem}
+.menu-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(36px,5vw,80px);align-items:start}
+.menu-media{position:sticky;top:120px}
+.menu-media .frame{border-radius:22px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.menu-media img{width:100%;height:clamp(420px,66vh,640px);object-fit:cover;transition:transform 1.2s var(--ease)}
+.menu-media:hover img{transform:scale(1.05)}
+.menu-media figcaption{margin-top:14px;font-size:.85rem;color:var(--muted);display:flex;gap:10px;align-items:center}
+.menu-media figcaption::before{content:"";width:26px;height:1px;background:var(--ember)}
+.menu-cols{display:grid;gap:clamp(40px,6vh,64px)}
+.menu-col h3{display:flex;align-items:baseline;gap:16px;font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(1.7rem,3vw,2.3rem);text-transform:uppercase;margin:0 0 8px}
+.menu-col h3 .num{font-size:.95rem;color:var(--ember);letter-spacing:.1em}
+.menu-col h3::after{content:"";height:1px;flex:1;background:var(--line);align-self:center}
+.menu-col ul{list-style:none;margin:0;padding:0}
+.menu-col li{display:flex;align-items:baseline;gap:14px;padding:15px 10px;margin-inline:-10px;border-radius:12px;transition:background .3s,transform .35s var(--ease)}
+.menu-col li:hover{background:rgba(239,91,43,.08);transform:translateX(6px)}
+.menu-col li span{font-size:1.06rem;font-weight:500}
+.menu-col li i{flex:1;border-bottom:2px dotted rgba(244,234,216,.28);transform:translateY(-4px)}
+.menu-col li b{font-family:"Anton",sans-serif;font-weight:400;font-size:1.25rem;color:var(--ember2);white-space:nowrap}
+
+/* gallery */
+.gallery{padding-block:clamp(70px,11vh,130px)}
+.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,26px)}
+.g-item{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease),filter .8s}
+.g-item:hover img{transform:scale(1.07)}
+.g-item figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:52px 24px 20px;background:linear-gradient(180deg,transparent,rgba(13,9,6,.88));font-family:"Anton",sans-serif;font-size:1.35rem;text-transform:uppercase;letter-spacing:.02em}
+.g-item figcaption span{font-size:.9rem;color:var(--ember2);border:1px solid rgba(255,138,61,.5);border-radius:999px;padding:3px 11px}
+.g1{grid-column:1/8;height:clamp(320px,52vh,540px)}
+.g2{grid-column:8/13;height:clamp(320px,52vh,540px);margin-top:clamp(0px,6vh,64px)}
+.g3{grid-column:3/11;height:clamp(300px,48vh,500px)}
+
+/* reserve */
+.reserve{position:relative;overflow:hidden;isolation:isolate}
+.reserve-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%;z-index:-2}
+.reserve-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,9,6,.93) 8%,rgba(13,9,6,.72) 52%,rgba(13,9,6,.38)),linear-gradient(0deg,rgba(13,9,6,.9),transparent 45%)}
+.reserve-in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,6vw,100px);align-items:center;padding-block:clamp(90px,14vh,160px)}
+.reserve-copy h2{font-size:clamp(3.6rem,9vw,7.8rem)}
+.reserve-copy h2 .hot{color:var(--ember)}
+.reserve-copy>p{color:#e3d5ba;max-width:46ch;font-size:1.08rem;margin:26px 0 44px}
+.reserve-info{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:0;border-top:1px solid var(--line);padding-top:30px}
+.reserve-info dt{font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ember2);margin-bottom:10px}
+.reserve-info dd{margin:0;color:#e9dcc4;line-height:1.75}
+.reserve-form{background:rgba(23,18,14,.78);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);border:1px solid var(--line);border-radius:26px;padding:clamp(26px,3.4vw,42px);box-shadow:0 44px 100px rgba(0,0,0,.6)}
+.reserve-form h3{font-family:"Anton",sans-serif;font-weight:400;font-size:1.9rem;text-transform:uppercase;margin:0 0 26px}
+.reserve-form label{display:block;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.reserve-form input,.reserve-form select{display:block;width:100%;margin-top:8px;min-height:54px;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(13,9,6,.65);color:var(--bone);font:500 1rem "Archivo",sans-serif;color-scheme:dark;transition:border-color .25s,box-shadow .25s}
+.reserve-form input::placeholder{color:#7d6f5c}
+.reserve-form input:focus,.reserve-form select:focus{outline:none;border-color:var(--ember);box-shadow:0 0 0 3px rgba(239,91,43,.28)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-btn{width:100%;min-height:58px;font-size:1rem;margin-top:4px}
+.form-note{text-align:center;color:var(--muted);font-size:.88rem;margin:16px 0 0}
+
+/* footer */
+.foot{border-top:1px solid var(--line);background:var(--bg2);overflow:hidden}
+.foot-in{display:flex;flex-wrap:wrap;gap:10px 40px;align-items:center;justify-content:space-between;padding-block:34px;color:var(--muted);font-size:.92rem}
+.foot-brand{font-family:"Anton",sans-serif;font-size:1.6rem;color:var(--bone);text-transform:lowercase}
+.foot-brand span{color:var(--ember)}
+.foot-giant{font-family:"Anton",sans-serif;text-transform:lowercase;text-align:center;font-size:clamp(6rem,24vw,22rem);line-height:.78;color:transparent;-webkit-text-stroke:1px rgba(239,91,43,.32);transform:translateY(18%);user-select:none;pointer-events:none}
+.foot-giant span{-webkit-text-stroke-color:var(--ember)}
+
+/* mobile */
+@media (max-width:900px){
+  nav{display:none}
+  .top-in{padding-left:20px}
+  .top .btn{margin-left:auto}
+  .about-grid,.menu-grid,.reserve-in{grid-template-columns:1fr}
+  .menu-head{grid-template-columns:1fr}
+  .menu-media{position:static;order:2}
+  .menu-media img{height:380px}
+  .about-media img{height:460px}
+  .hero-cap{display:none}
+  .g1,.g2,.g3{grid-column:1/-1;height:320px;margin-top:0}
+  .g2{height:380px}
+}
+@media (max-width:560px){
+  .hero{min-height:calc(100svh - 110px);padding-top:140px}
+  .hero h1{font-size:clamp(3.9rem,19vw,6rem)}
+  .hero-foot-in{gap:6px 22px;font-size:.82rem}
+  .facts li+li{padding-left:14px}
+  .facts strong{font-size:2.3rem}
+  .form-row{grid-template-columns:1fr}
+  .reserve-info{grid-template-columns:1fr}
+  .menu-col li span{font-size:1rem}
+  .actions .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{animation:none!important;opacity:1;transform:none;filter:none}
+  .hero h1 .line>span{transform:none}
+  .sparks{display:none}
+  .ticker-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;padding-inline:16px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="demo-bar">
+  <a href="../../">Site de exemplo por <strong>Micael San</strong>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+  </a>
+</div>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="#inicio">brasa<span>.</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="#casa">A casa</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#reservas">Reservas</a>
+    </nav>
+    <a class="btn" href="#reservas">Reservar mesa</a>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero" id="inicio">
+    <div class="hero-media">
+      <img id="heroImg" src="assets/img/hero.webp" alt="Carne na grelha entre chamas" width="1300" height="867" fetchpriority="high">
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="sparks" id="sparks" aria-hidden="true"></div>
+
+    <div class="wrap hero-in">
+      <h1 aria-label="Fogo, ferro e tempo.">
+        <span class="line"><span>Fogo,</span></span>
+        <span class="line"><span>ferro e</span></span>
+        <span class="line"><span class="hot">tempo.</span></span>
+      </h1>
+      <div class="hero-sub">
+        <p>Carnes, legumes e pão na brasa. Uma cozinha lenta, de fogo alto e conversa comprida.</p>
+        <div class="actions">
+          <a class="btn" href="#reservas">Reservar mesa
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a class="quiet" href="#cardapio">Ver o cardápio
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+          </a>
+        </div>
+        <p class="hero-cap"><span>Na brasa</span>Costela, doze horas de fogo</p>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <div class="wrap hero-foot-in">
+        <span>Terça a domingo · 18h às 23h</span>
+        <span>Rua das Acácias, 120 · Rondonópolis</span>
+        <span>Fogo alto, conversa comprida</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker">
+      <div class="ticker-track" id="ticker">
+        <span>Costela</span><i></i><span>Cordeiro</span><i></i><span>Legumes na brasa</span><i></i><span>Pão de fermentação natural</span><i></i>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec about" id="casa">
+    <div class="about-ghost" aria-hidden="true">brasa</div>
+    <div class="wrap">
+      <p class="sec-tag reveal">A casa</p>
+      <div class="about-grid">
+        <figure class="about-media reveal">
+          <div class="frame"><img src="assets/img/sala.webp" alt="Salão do restaurante com mesas de madeira e luz baixa" width="900" height="1599" loading="lazy"></div>
+          <figcaption>Sala · Rua das Acácias</figcaption>
+        </figure>
+
+        <div class="about-copy reveal d1">
+          <h2>Uma mesa, uma brasa, <em>uma noite inteira.</em></h2>
+          <p>A gente cozinha no fogo porque o fogo não tem pressa, e a gente também não. Cada peça passa horas na brasa, virando devagar, até chegar no ponto de ser servida sem cerimônia.</p>
+          <p>O resto é simples: ingredientes da região, pão quentinho, uma carta curta de vinhos e a mesa cheia de gente.</p>
+          <ul class="facts">
+            <li><strong>12h</strong><span>na brasa</span></li>
+            <li><strong>40</strong><span>lugares</span></li>
+            <li><strong>1</strong><span>fogo</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec menu" id="cardapio">
+    <div class="wrap">
+      <p class="sec-tag reveal">Cardápio</p>
+      <div class="menu-head reveal">
+        <h2>Cardápio<span class="dot">.</span></h2>
+        <p>A carta muda com o que chega. Estes são os pratos de sempre, e os que a gente faz questão de manter.</p>
+      </div>
+
+      <div class="menu-grid">
+        <figure class="menu-media reveal">
+          <div class="frame"><img src="assets/img/cozinha.webp" alt="Prato sendo finalizado na cozinha do Brasa" width="900" height="1260" loading="lazy"></div>
+          <figcaption>Da cozinha · antes de sair</figcaption>
+        </figure>
+
+        <div class="menu-cols">
+          <div class="menu-col reveal">
+            <h3><span class="num">01</span>Da brasa</h3>
+            <ul>
+              <li><span>Costela de boi, 12 horas</span><i></i><b>R$ 96</b></li>
+              <li><span>Paleta de cordeiro</span><i></i><b>R$ 118</b></li>
+              <li><span>Frango caipira inteiro</span><i></i><b>R$ 84</b></li>
+              <li><span>Legumes da estação</span><i></i><b>R$ 42</b></li>
+            </ul>
+          </div>
+          <div class="menu-col reveal d1">
+            <h3><span class="num">02</span>Pra dividir</h3>
+            <ul>
+              <li><span>Pão de fermentação natural</span><i></i><b>R$ 18</b></li>
+              <li><span>Pastinha de fígado</span><i></i><b>R$ 26</b></li>
+              <li><span>Batata na brasa, aioli</span><i></i><b>R$ 34</b></li>
+              <li><span>Salada de tomate e cebola</span><i></i><b>R$ 28</b></li>
+            </ul>
+          </div>
+          <div class="menu-col reveal d2">
+            <h3><span class="num">03</span>Doce &amp; fim</h3>
+            <ul>
+              <li><span>Pudim de rapadura</span><i></i><b>R$ 22</b></li>
+              <li><span>Sorvete de leite queimado</span><i></i><b>R$ 20</b></li>
+              <li><span>Café coado na hora</span><i></i><b>R$ 10</b></li>
+              <li><span>Cachaça da casa</span><i></i><b>R$ 16</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" aria-label="Fotos da casa">
+    <div class="wrap gallery-grid">
+      <figure class="g-item g1 reveal">
+        <img src="assets/img/grelha.webp" alt="Grelha cheia de carnes e legumes" width="1200" height="800" loading="lazy">
+        <figcaption><span>01</span>A grelha inteira</figcaption>
+      </figure>
+      <figure class="g-item g2 reveal d1">
+        <img src="assets/img/hero.webp" alt="Chamas subindo na carne" width="1300" height="867" loading="lazy">
+        <figcaption><span>02</span>Fogo alto</figcaption>
+      </figure>
+      <figure class="g-item g3 reveal">
+        <img src="assets/img/mesa.webp" alt="Mesa posta com taças de vinho" width="900" height="1353" loading="lazy">
+        <figcaption><span>03</span>A mesa pronta</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="reserve" id="reservas">
+    <img class="reserve-bg" src="assets/img/mesa.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="reserve-shade" aria-hidden="true"></div>
+    <div class="wrap reserve-in">
+      <div class="reserve-copy reveal">
+        <h2>Reserve<br>sua mesa<span class="hot">.</span></h2>
+        <p>Terça a domingo, das 18h às 23h. Mesas para até 8 pessoas. Para grupos maiores, chama a gente no WhatsApp.</p>
+        <dl class="reserve-info">
+          <div><dt>Onde</dt><dd>Rua das Acácias, 120<br>Centro · Rondonópolis — MT</dd></div>
+          <div><dt>Horários</dt><dd>Ter–Qui · 18h–23h<br>Sex–Dom · 18h–00h<br>Segunda · fechado</dd></div>
+        </dl>
+      </div>
+
+      <form class="reserve-form reveal d1" data-reserve>
+        <h3>Reserve pelo WhatsApp</h3>
+        <label>Seu nome
+          <input type="text" name="nome" autocomplete="name" placeholder="Como te chamamos?" required>
+        </label>
+        <div class="form-row">
+          <label>Data
+            <input type="date" name="data" required>
+          </label>
+          <label>Pessoas
+            <select name="pessoas">
+              <option>2 pessoas</option>
+              <option>3 pessoas</option>
+              <option>4 pessoas</option>
+              <option>5 pessoas</option>
+              <option>6 pessoas</option>
+              <option>7 pessoas</option>
+              <option>8 pessoas</option>
+            </select>
+          </label>
+        </div>
+        <label>Horário
+          <select name="horario">
+            <option>18h</option>
+            <option>19h</option>
+            <option>20h</option>
+            <option>21h</option>
+            <option>22h</option>
+          </select>
+        </label>
+        <button class="btn form-btn" type="submit">Enviar pedido
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </button>
+        <p class="form-note">A confirmação chega pelo WhatsApp.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="foot-brand">brasa<span>.</span></span>
+    <span>Site demonstrativo — nenhuma informação é real.</span>
+  </div>
+  <div class="foot-giant" aria-hidden="true">brasa<span>.</span></div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ticker: duplicate content for a seamless loop */
+  var ticker = document.getElementById('ticker');
+  if (ticker && !reduce) ticker.innerHTML += ticker.innerHTML + ticker.innerHTML + ticker.innerHTML;
+
+  /* ember sparks in the hero */
+  var sparks = document.getElementById('sparks');
+  if (sparks && !reduce) {
+    for (var i = 0; i < 22; i++) {
+      var s = document.createElement('i');
+      s.style.left = (38 + Math.random() * 60) + '%';
+      s.style.animationDuration = (4.5 + Math.random() * 5) + 's';
+      s.style.animationDelay = (Math.random() * 6) + 's';
+      var size = 2 + Math.random() * 3.5;
+      s.style.width = size + 'px'; s.style.height = size + 'px';
+      sparks.appendChild(s);
+    }
+  }
+
+  /* header state + progress + gentle hero parallax */
+  var top = document.getElementById('top');
+  var progress = document.getElementById('progress');
+  var heroImg = document.getElementById('heroImg');
+  var ticking = false;
+  function onScroll() {
+    var y = window.scrollY || 0;
+    top.classList.toggle('scrolled', y > 40);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    if (!reduce && heroImg && y < window.innerHeight * 1.2) {
+      heroImg.style.translate = '0 ' + (y * 0.14) + 'px';
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  /* reservation -> WhatsApp (same flow as before) */
+  var form = document.querySelector('[data-reserve]');
+  if (form) {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var data = new FormData(form);
+      var nome = String(data.get('nome') || '').trim();
+      var date = String(data.get('data') || '');
+      var pessoas = String(data.get('pessoas') || '');
+      var horario = String(data.get('horario') || '');
+      var dataFmt = date;
+      if (date) {
+        var parts = date.split('-');
+        if (parts.length === 3) dataFmt = parts[2] + '/' + parts[1] + '/' + parts[0];
+      }
+      var text = 'Olá! Quero reservar uma mesa no Brasa.'
+        + '\nNome: ' + nome
+        + '\nData: ' + dataFmt
+        + '\nPessoas: ' + pessoas
+        + '\nHorário: ' + horario;
+      window.open('https://wa.me/5566981220410?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    });
+  }
+})();
+</script>
+</body>
+</html>
