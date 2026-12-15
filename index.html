@@ -13,7 +13,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://micaelsan.vercel.app/">
 <meta property="og:site_name" content="Micael San">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image" content="https://micaelsan.vercel.app/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
@@ -21,11 +21,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Micael San — sites e apps sob medida">
 <meta name="twitter:description" content="Seu negócio merece parecer grande. Sites e apps sob medida.">
-<meta name="twitter:image" content="assets/og.jpg">
+<meta name="twitter:image" content="https://micaelsan.vercel.app/assets/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Archivo:wdth,wght@75..125,400..700&family=Ms+Madi&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Micael San","jobTitle":"Desenvolvedor de sites e apps","telephone":"+55 66 98122-0410","sameAs":["https://instagram.com/micsxnn"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Micael San","alternateName":"Micael San Pedro","url":"https://micaelsan.vercel.app/","jobTitle":"Desenvolvedor de sites e apps","description":"Sites e apps para negócios locais em Rondonópolis, MT.","address":{"@type":"PostalAddress","addressLocality":"Rondonópolis","addressRegion":"MT","addressCountry":"BR"},"telephone":"+55 66 98122-0410","sameAs":["https://instagram.com/micsxnn","https://github.com/micsxnn"]}</script>
 <style>
 :root{--paper:#f2f0e7;--paper2:#fbfaf3;--ink:#131312;--lime:#d8ff3e;--muted:#5e5d53;--line:#c8c5b7;--pad:clamp(20px,4.5vw,64px);--display:"Bricolage Grotesque","Archivo",sans-serif;--body:"Archivo",system-ui,sans-serif;--script:"Amsterdam Two","Ms Madi",cursive;--ease:cubic-bezier(.19,1,.22,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--paper)}
@@ -285,8 +285,101 @@ footer{border-top:1.5px solid var(--ink);padding:26px 0 calc(26px + max(env(safe
 .js .rv.in{opacity:1;transform:none}
 .js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}
 @media(max-width:820px){nav{display:none}.head{padding-left:18px}.btn-sm{margin-left:auto}}
+/* ——— refinamento premium, sem peso: só CSS ——— */
+html{scrollbar-width:thin;scrollbar-color:var(--ink) var(--paper)}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--ink);border-radius:99px;border:2px solid var(--paper)}
+section[id]{scroll-margin-top:96px}
+h2.big,.final h2{text-wrap:balance}p{text-wrap:pretty}
+.lede{line-height:1.65}
+.head{transition:box-shadow .35s,min-height .35s var(--ease),padding .35s var(--ease)}
+header.scrolled .head{min-height:54px;box-shadow:0 26px 52px -24px rgba(19,19,18,.55)}
+.dot{animation:ping 2.6s var(--ease) infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(168,204,30,.55)}55%,100%{box-shadow:0 0 0 8px rgba(168,204,30,0)}}
+nav a.active{font-weight:720}nav a.active::after{right:0}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.45) 50%,transparent 58%);transform:translateX(-130%);transition:transform .7s var(--ease)}
+.btn:hover::after{transform:translateX(130%)}
+.hero .wrap{position:relative;z-index:1}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 520px at var(--mx,86%) var(--my,8%),rgba(216,255,62,.34),transparent 62%)}
+.hero-sub{animation:fadeUp 1s var(--ease) .55s backwards}
+.hero-actions{animation:fadeUp 1s var(--ease) .72s backwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px);filter:blur(5px)}}
+.js .rv{opacity:0;transform:translateY(46px) scale(.992);filter:blur(5px);transition:opacity 1.05s var(--ease),transform 1.05s var(--ease),filter 1.05s var(--ease)}
+.js .rv.in{opacity:1;transform:none;filter:none}
+.js h2.big em::after{transform:scaleX(0) rotate(-1deg);transform-origin:0 50%;transition:transform .95s var(--ease) .3s}
+.js .in h2.big em::after{transform:scaleX(1) rotate(-1deg)}
+.js .strip.in .mini{animation:cardIn .95s var(--ease) backwards}
+.js .strip.in .mini:nth-child(2){animation-delay:.08s}.js .strip.in .mini:nth-child(3){animation-delay:.16s}
+.js .strip.in .mini:nth-child(4){animation-delay:.24s}.js .strip.in .mini:nth-child(5){animation-delay:.32s}
+@keyframes cardIn{from{opacity:0;transform:translateY(38px) rotate(2.5deg) scale(.96)}}
+.mini,.model .shot{position:relative}
+.mini::before,.model .shot::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.3) 50%,transparent 58%);transform:translateX(-130%);transition:transform .9s var(--ease)}
+.mini:hover::before,.model:hover .shot::before{transform:translateX(130%)}
+.model .shot::after{z-index:2}
+/* faixa = bilhete perfurado: tinta, lima vazado e furos de picote */
+.band{position:relative;background:var(--ink);color:var(--paper2);border-block:0;padding:20px 0;box-shadow:0 30px 50px -30px rgba(19,19,18,.6)}
+.band::before,.band::after{content:"";position:absolute;left:0;right:0;height:8px;z-index:2;background-image:radial-gradient(circle at 7px 4px,var(--paper) 3.4px,transparent 3.9px);background-size:24px 8px}
+.band::before{top:-2px}.band::after{bottom:-2px}
+.band-track{animation-duration:32s}
+.band-set{gap:2.6rem;padding-right:2.6rem;letter-spacing:-.01em}
+.band-set span:nth-of-type(even){color:transparent;-webkit-text-stroke:1.4px var(--lime)}
+.band-set i{width:8px;height:8px;border-radius:2px;background:var(--lime);transform:rotate(45deg)}
+.svc h3,.svc p{transition:transform .5s var(--ease),color .3s}
+.svc a:hover h3{transform:translateX(14px)}.svc a:hover p{transform:translateX(14px);transition-delay:.04s}
+.js .svc.in a{animation:rowIn .85s var(--ease) backwards}
+.js .svc.in a:nth-child(2){animation-delay:.09s}.js .svc.in a:nth-child(3){animation-delay:.18s}.js .svc.in a:nth-child(4){animation-delay:.27s}
+@keyframes rowIn{from{opacity:0;transform:translateY(28px)}}
+.step .chip{transition:transform .5s var(--spring)}
+.step:hover .chip{transform:rotate(-10deg) scale(1.12)}
+.step:hover .ghost{color:rgba(216,255,62,.4)}
+.step .ghost{transition:color .45s,-webkit-text-stroke-color .45s}
+.dark,.final-box{background-image:linear-gradient(rgba(251,250,243,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(251,250,243,.045) 1px,transparent 1px);background-size:76px 76px}
+.dark::after,.final-box::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(560px 560px at var(--mx,88%) var(--my,0%),rgba(216,255,62,.16),transparent 62%)}
+.dark>*,.final-box>*{z-index:1}
+.js .dark.in .checks li{animation:fadeUp .8s var(--ease) backwards}
+.js .dark.in .checks li:nth-child(2){animation-delay:.1s}.js .dark.in .checks li:nth-child(3){animation-delay:.2s}.js .dark.in .checks li:nth-child(4){animation-delay:.3s}
+.obra{background-image:radial-gradient(rgba(19,19,18,.16) 1.3px,transparent 1.4px);background-size:19px 19px}
+.obra .btn{transition:transform .45s var(--spring),box-shadow .35s,background .25s,color .25s}
+.obra:hover .btn{transform:translateX(-6px) rotate(-1.5deg)}
+.qa button{transition:padding-left .45s var(--ease)}
+.qa button:hover{padding-left:16px}
+.qa button:hover .plus{background:var(--lime);transform:scale(1.1)}
+.qa.open button:hover .plus{transform:rotate(135deg) scale(1.1)}
+.final h2 em{font-family:var(--script);font-weight:400;font-size:1.38em;line-height:.8;letter-spacing:0;display:inline-block;transform:rotate(-1.5deg)}
+.progress i{background:linear-gradient(90deg,#a8cc1e,var(--ink));box-shadow:0 1px 8px rgba(168,204,30,.65)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}html{scroll-behavior:auto}h1 .line>span{transform:none}.mark::after{transform:scaleX(1) rotate(-1.2deg)}.band-track,.mundos-track{animation:none}.js .rv{opacity:1;transform:none}}
+/* ——— menu de seções no mobile ——— */
+.burger{display:none}
+.mnav{display:none}
+@media(max-width:820px){
+.burger{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-left:2px;padding:0;background:transparent;border:1.5px solid var(--ink);border-radius:50%;cursor:pointer;color:var(--ink);transition:background .3s,transform .35s var(--spring)}
+.burger:active{transform:scale(.94)}
+.burger .bl{display:grid;gap:5px;width:18px}
+.burger .bl i{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .4s var(--spring),opacity .25s}
+header.menu-open .burger{background:var(--lime)}
+header.menu-open .burger .bl i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+header.menu-open .burger .bl i:nth-child(2){opacity:0;transform:scaleX(.4)}
+header.menu-open .burger .bl i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{display:block;position:absolute;left:var(--pad);right:var(--pad);top:calc(100% + 10px);max-width:1440px;margin-inline:auto;padding:10px;background:rgba(251,250,243,.94);backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(19,19,18,.16);border-radius:26px;box-shadow:0 34px 60px -30px rgba(19,19,18,.55);opacity:0;visibility:hidden;transform:translateY(-10px) scale(.985);transform-origin:50% 0;transition:opacity .32s var(--ease),transform .42s var(--spring),visibility 0s .42s}
+header.menu-open .mnav{opacity:1;visibility:visible;transform:none;transition:opacity .32s var(--ease),transform .42s var(--spring)}
+.mnav a{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 16px;border-radius:16px;text-decoration:none;font-family:var(--display);font-size:1.28rem;font-weight:720;letter-spacing:-.02em;opacity:0;transform:translateY(8px);transition:opacity .35s var(--ease),transform .45s var(--spring),background .25s}
+.mnav a .mn{font-family:var(--body);font-size:.78rem;font-weight:800;letter-spacing:.08em;border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px}
+.mnav a .ico{margin-left:auto;width:20px;height:20px;opacity:.45;transition:transform .35s var(--spring),opacity .25s}
+.mnav a:active,.mnav a.active{background:var(--lime)}
+.mnav a:active .ico{transform:translate(3px,-3px);opacity:1}
+header.menu-open .mnav a{opacity:1;transform:none}
+header.menu-open .mnav a:nth-child(1){transition-delay:.04s}
+header.menu-open .mnav a:nth-child(2){transition-delay:.09s}
+header.menu-open .mnav a:nth-child(3){transition-delay:.14s}
+header.menu-open .mnav a:nth-child(4){transition-delay:.19s}
+}
+@media(max-width:480px){.head{gap:10px;padding-left:16px}.brand{font-size:1.05rem}.btn-sm{padding:.8em 1em;font-size:.86rem}}
 </style>
+<link rel="canonical" href="https://micaelsan.vercel.app/">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Micael San">
+<meta name="google-site-verification" content="exWmdLyAQLybVUyHp8DqEoYbJR1zaEL5Ynb4tNhMq_U">
 </head>
 <body>
 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
@@ -299,7 +392,14 @@ footer{border-top:1.5px solid var(--ink);padding:26px 0 calc(26px + max(env(safe
 <a class="btn btn-ink btn-sm" href="https://wa.me/5566981220410?text=Ol%C3%A1%2C%20Micael%21%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
 <svg class="ico ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
 <span>Falar no WhatsApp</span></a>
-</div></header>
+<button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menu de seções"><span class="bl" aria-hidden="true"><i></i><i></i><i></i></span></button>
+</div>
+<nav class="mnav" id="mnav" aria-label="Seções do site">
+<a href="#servicos"><span class="mn">01</span>O que eu faço<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+<a href="#processo"><span class="mn">02</span>Como funciona<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+<a href="#exemplos"><span class="mn">03</span>Exemplos<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+<a href="#perguntas"><span class="mn">04</span>Perguntas<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+</nav></header>
 
 <main id="conteudo">
 <section class="hero" id="inicio">
@@ -399,7 +499,7 @@ var MODELS=[
 {slug:'terra',name:'Terra',kind:'ateliê',cat:'Ateliê',desc:'Cerâmica desenhada à mão, catálogo e encomendas pelo WhatsApp.'},
 {slug:'norte',name:'Norte',kind:'arquitetura',cat:'Arquitetura',desc:'Projetos e desenho técnico como identidade, do briefing à obra.'},
 {slug:'trama',name:'Trama',kind:'moda',cat:'Moda feminina',desc:'Loja de moda feminina com catálogo, filtros e pedido direto no WhatsApp.'}];
-function mini(m){return '<a class="mini m-'+m.slug+'" href="exemplos/'+m.slug+'/" target="_blank" rel="noopener"><img src="assets/img/modelos/'+m.slug+'.webp" alt="Prévia do site '+m.name+'" width="1200" height="750" loading="lazy" decoding="async"><figcaption>'+m.name+' <span>'+m.kind+'</span></figcaption></a>'}
+function mini(m){return '<a class="mini m-'+m.slug+'" href="https://micaelsan.vercel.app/exemplos/'+m.slug+'/" target="_blank" rel="noopener"><img src="assets/img/modelos/'+m.slug+'.webp" alt="Prévia do site '+m.name+'" width="1200" height="750" loading="lazy" decoding="async"><figcaption>'+m.name+' <span>'+m.kind+'</span></figcaption></a>'}
 document.getElementById('strip').innerHTML=MODELS.map(mini).join('');
 document.getElementById('mundos').innerHTML=MODELS.concat(MODELS).map(mini).join('');
 var BAND=['Sites institucionais','Landing pages','Catálogos no WhatsApp','Apps sob medida','Manutenção'];
@@ -418,7 +518,7 @@ var STEPS=[
 document.getElementById('steps').innerHTML=STEPS.map(function(s,i){return '<article class="step rv d'+(i+1)+'"><span class="ghost" aria-hidden="true">'+(i+1)+'</span><span class="chip">'+(i+1)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></article>'}).join('');
 var CHECKS=['Do primeiro esboço à publicação','Leve e rápida, mesmo no 4G','Pensada primeiro para o celular','Você fala direto com quem faz'];
 document.getElementById('checks').innerHTML=CHECKS.map(function(c){return '<li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span>'+c+'</li>'}).join('');
-document.getElementById('models').innerHTML=MODELS.map(function(m,i){return '<a class="model m-'+m.slug+' rv'+(i%2?' d1':'')+'" href="exemplos/'+m.slug+'/" target="_blank" rel="noopener"><span class="chrome"><i></i><i></i><i></i><span>micaelsan / '+m.slug+'</span></span><span class="shot"><img src="assets/img/modelos/'+m.slug+'.webp" alt="Prévia do site '+m.name+'" width="1200" height="750" loading="lazy"></span><span class="meta"><span class="cat">'+m.cat+'</span><h3>'+m.name+'</h3><p>'+m.desc+'</p><span class="go">Ver exemplo <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></span></a>'}).join('');
+document.getElementById('models').innerHTML=MODELS.map(function(m,i){return '<a class="model m-'+m.slug+' rv'+(i%2?' d1':'')+'" href="https://micaelsan.vercel.app/exemplos/'+m.slug+'/" target="_blank" rel="noopener"><span class="chrome"><i></i><i></i><i></i><span>micaelsan / '+m.slug+'</span></span><span class="shot"><img src="assets/img/modelos/'+m.slug+'.webp" alt="Prévia do site '+m.name+'" width="1200" height="750" loading="lazy"></span><span class="meta"><span class="cat">'+m.cat+'</span><h3>'+m.name+'</h3><p>'+m.desc+'</p><span class="go">Ver exemplo <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></span></a>'}).join('');
 var FAQ=[
 ['Quanto custa?','Depende do tamanho do projeto. Depois de entender o que você precisa, mando um valor fechado e explico cada parte. Sem surpresa no meio do caminho.'],
 ['Quanto tempo leva?','Também depende do escopo. Antes de começar, você recebe uma data de entrega, e ela é levada a sério.'],
@@ -431,10 +531,25 @@ document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 var bar=document.getElementById('bar'),head=document.getElementById('head'),tick=false;
 function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';head.classList.toggle('scrolled',h.scrollTop>24);tick=false}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+var burger=document.getElementById('burger');
+function setMenu(open){head.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open?'true':'false');burger.setAttribute('aria-label',open?'Fechar menu de seções':'Abrir menu de seções')}
+burger.addEventListener('click',function(){setMenu(!head.classList.contains('menu-open'))});
+document.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+document.addEventListener('click',function(e){if(head.classList.contains('menu-open')&&!head.contains(e.target))setMenu(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&head.classList.contains('menu-open')){setMenu(false);burger.focus()}});
+addEventListener('resize',function(){if(innerWidth>820&&head.classList.contains('menu-open'))setMenu(false)},{passive:true});
+var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-38% 0px -55% 0px'});
+['servicos','processo','exemplos','perguntas'].forEach(function(id){var s=document.getElementById(id);if(s)spy.observe(s)});
 if(matchMedia('(hover:hover) and (prefers-reduced-motion: no-preference)').matches){
-document.querySelectorAll('.btn').forEach(function(b){
-b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.14)+'px,'+((e.clientY-r.top-r.height/2)*.22-3)+'px)'});
-b.addEventListener('pointerleave',function(){b.style.transform=''});});}
+document.querySelectorAll('.btn,.insta').forEach(function(b){
+b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.16)+'px,'+((e.clientY-r.top-r.height/2)*.26-3)+'px)'});
+b.addEventListener('pointerleave',function(){b.style.transform=''});});
+document.querySelectorAll('.hero,.dark,.final-box').forEach(function(el){var q=false;
+el.addEventListener('pointermove',function(e){if(q)return;q=true;requestAnimationFrame(function(){var r=el.getBoundingClientRect();el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');q=false})},{passive:true});});
+document.querySelectorAll('.model,.strip .mini').forEach(function(c){
+c.addEventListener('pointerenter',function(){c.style.transition='transform .14s ease-out,box-shadow .5s'});
+c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(950px) rotateX('+(-y*5)+'deg) rotateY('+(x*6)+'deg) translateY(-10px)'});
+c.addEventListener('pointerleave',function(){c.style.transition='';c.style.transform=''});});}
 </script>
 </body>
 </html>
